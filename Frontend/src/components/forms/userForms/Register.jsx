@@ -1,6 +1,4 @@
-import React from "react";
-import { useEffect } from "react";
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FcCurrencyExchange } from "react-icons/fc";
 import { TiUserAdd } from "react-icons/ti";
 import { useDispatch, useSelector } from "react-redux";
@@ -24,22 +22,10 @@ export default function Register() {
     msg: "",
   });
 
-  const {
-    postCode,
-    email,
-    password,
-    phone,
-    address,
-    lastName,
-    firstName,
-    repeatPassword,
-    msg,
-  } = formInputs;
+  const { postCode, email, password, phone, address, lastName, firstName, repeatPassword, msg } = formInputs;
 
   const navigate = useNavigate();
-
   const dispatch = useDispatch();
-
   const { user, isError, isSuccess, isLoading, message } = useSelector(
     (state) => state.userAuth
   );
@@ -50,10 +36,7 @@ export default function Register() {
     }
 
     if (user || isSuccess) {
-      setFormInputs({
-        ...formInputs,
-        msg: "Registered Succesfully",
-      });
+      setFormInputs({ ...formInputs, msg: "Registered Successfully" });
       setTimeout(() => {
         navigate("/login");
       }, 3000);
@@ -62,11 +45,10 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    //set error msg to none first
     setFormInputs({ ...formInputs, msg: "" });
-    //check for password match > then show error msg
+
     if (password !== repeatPassword) {
-      setFormInputs({ ...formInputs, msg: "password does not match" });
+      setFormInputs({ ...formInputs, msg: "Password does not match" });
       return;
     }
 
@@ -83,7 +65,7 @@ export default function Register() {
   };
 
   return (
-    <div className="block p-6 rounded shadow-lg shadow-black/20 bg-slate-50 w-full mx-auto">
+    <div className="block p-6 rounded shadow-lg shadow-black/20 bg-slate-50 w-full mx-auto max-w-3xl">
       <Logo />
       <h3 className="flex justify-center items-center text-2xl text-blue-800 font-bold text-center p-2 my-4 rounded shadow bg-blue-200 border-x-4 border-blue-800 select-none">
         <FcCurrencyExchange className="mr-1" size={45} />
@@ -91,186 +73,143 @@ export default function Register() {
       </h3>
 
       <form className="mt-10" onSubmit={handleSubmit}>
+        {/* First Name */}
         <div className="relative z-0 w-full mb-6">
-          <label
-            htmlFor="first_name"
-            className="w-full inline-block font-semibold mb-4 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200"
-          >
+          <label className="w-full inline-block font-semibold mb-2 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200">
             First name
           </label>
           <input
             type="text"
             name="first_name"
-            defaultValue={firstName}
-            onChange={(e) =>
-              setFormInputs({ ...formInputs, firstName: e.target.value })
-            }
-            className="block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
+            value={firstName}
+            onChange={(e) => setFormInputs({ ...formInputs, firstName: e.target.value })}
             placeholder="Type Your First Name"
+            className="block w-full px-3 py-1.5 text-gray-700 bg-white border border-gray-300 rounded transition focus:outline-none focus:border-blue-600"
             required
           />
         </div>
+
+        {/* Last Name */}
         <div className="relative z-0 w-full mb-6">
-          <label
-            htmlFor="last_name"
-            className="w-full inline-block font-semibold mb-4 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200"
-          >
+          <label className="w-full inline-block font-semibold mb-2 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200">
             Last name
           </label>
-
           <input
             type="text"
             name="last_name"
-            defaultValue={lastName}
-            onChange={(e) =>
-              setFormInputs({ ...formInputs, lastName: e.target.value })
-            }
-            className="block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
+            value={lastName}
+            onChange={(e) => setFormInputs({ ...formInputs, lastName: e.target.value })}
             placeholder="Type Your Last Name"
+            className="block w-full px-3 py-1.5 text-gray-700 bg-white border border-gray-300 rounded transition focus:outline-none focus:border-blue-600"
             required
           />
         </div>
 
-        {/* name validator */}
         <InputsValidator nameInput={`${firstName} ${lastName}`} />
 
+        {/* Email */}
         <div className="relative z-0 w-full mb-6">
-          <label
-            htmlFor="email"
-            className="w-full inline-block font-semibold mb-4 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200"
-          >
+          <label className="w-full inline-block font-semibold mb-2 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200">
             Email address
           </label>
-
           <input
             type="email"
             name="email"
-            defaultValue={email}
-            onChange={(e) =>
-              setFormInputs({ ...formInputs, email: e.target.value })
-            }
-            className="block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
+            value={email}
+            onChange={(e) => setFormInputs({ ...formInputs, email: e.target.value })}
             placeholder="Type Your Email Address"
+            className="block w-full px-3 py-1.5 text-gray-700 bg-white border border-gray-300 rounded transition focus:outline-none focus:border-blue-600"
             required
           />
         </div>
 
+        {/* Address */}
         <div className="relative z-0 w-full mb-6">
-          <label
-            htmlFor="address"
-            className="w-full inline-block font-semibold mb-4 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200"
-          >
+          <label className="w-full inline-block font-semibold mb-2 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200">
             Full Address
           </label>
-
           <input
             type="text"
             name="address"
-            defaultValue={address}
-            onChange={(e) =>
-              setFormInputs({ ...formInputs, address: e.target.value })
-            }
-            className="block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
+            value={address}
+            onChange={(e) => setFormInputs({ ...formInputs, address: e.target.value })}
             placeholder="Type Your Home Address"
+            className="block w-full px-3 py-1.5 text-gray-700 bg-white border border-gray-300 rounded transition focus:outline-none focus:border-blue-600"
             required
           />
         </div>
+
+        {/* Password */}
         <div className="relative z-0 w-full mb-6">
-          <label
-            htmlFor="password"
-            className="w-full inline-block font-semibold mb-4 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200"
-          >
+          <label className="w-full inline-block font-semibold mb-2 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200">
             Password
           </label>
-
           <input
             type="password"
             name="password"
-            defaultValue={password}
-            onChange={(e) =>
-              setFormInputs({ ...formInputs, password: e.target.value })
-            }
-            className="block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
+            value={password}
+            onChange={(e) => setFormInputs({ ...formInputs, password: e.target.value })}
             placeholder="Type A Strong Password"
+            className="block w-full px-3 py-1.5 text-gray-700 bg-white border border-gray-300 rounded transition focus:outline-none focus:border-blue-600"
             required
           />
         </div>
+
+        {/* Repeat Password */}
         <div className="relative z-0 w-full mb-6">
-          <label
-            htmlFor="repeat_password"
-            className="w-full inline-block font-semibold mb-4 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200"
-          >
+          <label className="w-full inline-block font-semibold mb-2 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200">
             Confirm password
           </label>
-
           <input
             type="password"
             name="repeat_password"
-            defaultValue={repeatPassword}
-            onChange={(e) =>
-              setFormInputs({ ...formInputs, repeatPassword: e.target.value })
-            }
-            className="block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
+            value={repeatPassword}
+            onChange={(e) => setFormInputs({ ...formInputs, repeatPassword: e.target.value })}
             placeholder="Repeat Password"
+            className="block w-full px-3 py-1.5 text-gray-700 bg-white border border-gray-300 rounded transition focus:outline-none focus:border-blue-600"
             required
           />
         </div>
 
-        {/* password validator */}
         <InputsValidator passwordInput={password} />
 
+        {/* Phone Number (India) */}
         <div className="relative z-0 w-full mb-6">
-          <label
-            htmlFor="phone"
-            className="w-full inline-block font-semibold mb-4 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200"
-          >
-            Phone Number Ex:-(01008878980)
+          <label className="w-full inline-block font-semibold mb-2 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200">
+            Phone Number
           </label>
-
           <input
             type="tel"
             name="phone"
-            defaultValue={phone}
-            onChange={(e) =>
-              setFormInputs({ ...formInputs, phone: e.target.value })
-            }
-            className="block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
-            placeholder="Type Your Mobile Number"
+            value={phone}
+            onChange={(e) => setFormInputs({ ...formInputs, phone: e.target.value })}
+            placeholder="+91 9876543210"
+            pattern="[0-9]{10}"
+            className="block w-full px-3 py-1.5 text-gray-700 bg-white border border-gray-300 rounded transition focus:outline-none focus:border-blue-600"
             required
           />
         </div>
 
+        {/* Postal Code */}
         <div className="relative z-0 w-full mb-6">
-          <label
-            htmlFor="postal"
-            className="w-full inline-block font-semibold mb-4 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200"
-          >
-            Postal Code Ex:-(12345)
+          <label className="w-full inline-block font-semibold mb-2 p-2 text-gray-800 border-b-4 border-blue-800 rounded shadow bg-blue-200">
+            Postal Code
           </label>
-
           <input
             type="text"
             name="postal"
-            defaultValue={postCode}
-            onChange={(e) =>
-              setFormInputs({ ...formInputs, postCode: e.target.value })
-            }
-            className="block w-full px-3 py-1.5 text-base font-normal text-gray-700 bg-white bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out m-0 focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
-            placeholder="Type Your Postal Code"
+            value={postCode}
+            onChange={(e) => setFormInputs({ ...formInputs, postCode: e.target.value })}
+            placeholder="12345"
+            className="block w-full px-3 py-1.5 text-gray-700 bg-white border border-gray-300 rounded transition focus:outline-none focus:border-blue-600"
             required
           />
         </div>
 
-        {/*Request Status and Errors*/}
         {(isError || isSuccess) && (
-          <MessagesContainer
-            msg={msg}
-            isSuccess={isSuccess}
-            isError={isError}
-          />
+          <MessagesContainer msg={msg} isSuccess={isSuccess} isError={isError} />
         )}
 
-        {/*form button */}
         <FormButton
           text={{ loading: "Processing", default: "Register" }}
           isLoading={isLoading}

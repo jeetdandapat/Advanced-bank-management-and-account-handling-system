@@ -12,13 +12,8 @@ import MessagesContainer from "../../shared/MessagesContainer";
 import { UseResetStatus } from "../../../hooks/UseResetStatus";
 
 export const AccountRequest = () => {
-  //state for initial balance
   const [intitialBalance, setIntitialBalance] = useState(500);
-
-  //state for user password
   const [password, setPassword] = useState("");
-
-  //state for alert messages
   const [msg, setMsg] = useState("");
 
   const { info, isError, isSuccess, isLoading, message } = useSelector(
@@ -29,18 +24,12 @@ export const AccountRequest = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (isError) {
-      setMsg(message);
-    }
-
-    if (isSuccess) {
-      setMsg(`Your Account Request Has Been Sent Successfully!`);
-    }
-  }, [isError, isSuccess, message, info, msg]);
+    if (isError) setMsg(message);
+    if (isSuccess) setMsg("Your Account Request Has Been Sent Successfully!");
+  }, [isError, isSuccess, message]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    //set msg to none first
     setMsg("");
 
     const accountRequestData = {
@@ -53,72 +42,85 @@ export const AccountRequest = () => {
   };
 
   UseResetStatus(() => {
-    return () => {
-      dispatch(resetUserStatus());
-    };
+    return () => dispatch(resetUserStatus());
   });
 
   return (
-    <div className="max-w-5xl w-full">
-      <h3 className="flex justify-center items-center text-xl text-center font-bold px-2 py-4 mb-10 bg-blue-200 border-b-4 border-blue-800 rounded shadow ">
-        <FcElectroDevices className="mr-1" size={50} />
-        <span>Send An Account Request</span>
+    <div className="w-full min-h-screen px-4 py-6 bg-gray-100 flex flex-col items-center">
+
+      {/* Header */}
+      <h3 className="flex justify-center items-center text-2xl font-bold text-white
+                     bg-gradient-to-r from-blue-400 to-blue-600 px-4 py-3 rounded-xl
+                     shadow-md mb-6 w-full max-w-5xl text-center">
+        <FcElectroDevices className="mr-2" size={50} />
+        Send An Account Request
       </h3>
-      <form onSubmit={handleSubmit}>
-        <div className="flex justify-center items-center font-semibold flex-wrap gap-4 mb-5 p-2">
-          <label
-            className="basis-full sm:basis-[50%] text-md  my-2 sm:my-0  p-2 border-r-4 rounded shadow bg-blue-200 border-blue-800"
-            htmlFor="intitialBalance"
-          >
-            Enter Initial Balance
-          </label>
 
-          <input
-            className="basis-full  sm:basis-1/3  px-3 py-1.5 text-base font-normal text-gray-700 bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out  focus:text-gray-700 focus:bg-white focus:border-blue-800 focus:outline-none"
-            type="number"
-            name="intitialBalance"
-            id="intitialBalance"
-            value={intitialBalance}
-            onChange={(e) => setIntitialBalance(e.target.value)}
-            min="500"
-            required
-          />
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-5xl bg-white p-6 rounded-xl shadow-lg border border-blue-200"
+      >
+        {/* Inputs */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <div className="flex flex-col">
+            <label
+              htmlFor="intitialBalance"
+              className="mb-1 font-semibold text-gray-700 bg-blue-100 px-3 py-2 rounded-l shadow border-l-4 border-blue-500"
+            >
+              Enter Initial Balance
+            </label>
+            <input
+              type="number"
+              name="intitialBalance"
+              id="intitialBalance"
+              value={intitialBalance}
+              onChange={(e) => setIntitialBalance(e.target.value)}
+              min="500"
+              required
+              className="px-3 py-2 border border-gray-300 rounded shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-400 transition"
+            />
+          </div>
 
-          <label
-            className="basis-full sm:basis-[50%] text-md  my-2 sm:my-0  p-2 border-r-4 rounded shadow bg-blue-200 border-blue-800"
-            htmlFor="password"
-          >
-            Type your Password
-          </label>
-
-          <input
-            className="basis-full  sm:basis-1/3  px-3 py-1.5 text-base font-normal text-gray-700  bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out  focus:text-gray-700 focus:bg-white focus:border-blue-600 focus:outline-none"
-            type="password"
-            name="password"
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <div className="flex flex-col">
+            <label
+              htmlFor="password"
+              className="mb-1 font-semibold text-gray-700 bg-blue-100 px-3 py-2 rounded-l shadow border-l-4 border-blue-500"
+            >
+              Type your Password
+            </label>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="px-3 py-2 border border-gray-300 rounded shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-400 transition"
+            />
+          </div>
         </div>
 
-        <PaymentMethods title="Add Initial Balance Via :-" />
+        {/* Payment Methods */}
+        <div className="mb-5">
+          <PaymentMethods title="Add Initial Balance Via :-" />
+        </div>
 
-        {/*Request Status and Errors*/}
+        {/* Messages */}
         {(isError || isSuccess) && (
-          <MessagesContainer
-            msg={msg}
-            isSuccess={isSuccess}
-            isError={isError}
-          />
+          <div className="mb-5">
+            <MessagesContainer msg={msg} isSuccess={isSuccess} isError={isError} />
+          </div>
         )}
 
-        {/*form button */}
-        <FormButton
-          text={{ default: "Send Request", loading: "Processing" }}
-          isLoading={isLoading}
-          icon={<RiSendPlaneFill className="ml-1" size={25} />}
-        />
+        {/* Submit Button */}
+        <div className="flex justify-end">
+          <FormButton
+            text={{ default: "Send Request", loading: "Processing" }}
+            isLoading={isLoading}
+            icon={<RiSendPlaneFill className="ml-1" size={25} />}
+            className="bg-gradient-to-r from-blue-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-semibold py-2 px-4 rounded-lg shadow transition-all"
+          />
+        </div>
       </form>
     </div>
   );

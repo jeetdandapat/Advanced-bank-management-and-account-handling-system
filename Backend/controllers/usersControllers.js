@@ -58,7 +58,7 @@ const createUser = async (req, res) => {
     });
     res.status(201).json({
       id: user.id,
-      name: user.name,
+      name: user.user_name,
       email: user.email,
       token: generateUsersToken(user.id, user.email),
     });

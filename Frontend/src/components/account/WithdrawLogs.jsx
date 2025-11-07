@@ -6,56 +6,53 @@ import { PaginationWithdrawList } from "../helpers/PaginationWithdrawList";
 import { FaCalendarAlt, FaInfoCircle, FaMoneyBillWave } from "react-icons/fa";
 
 export const WithdrawLogs = () => {
-  //Get account data
   const { account } = useSelector((state) => state.userAccount);
-
-  //Get Withdraw Logs List
   const withdrawLogs = account.withdraw_logs;
 
-  //Withdarw Log UI Data
   const withdrawLog = (log) => {
     return (
       <li
         key={log._id}
-        className="min-h-[150px] my-4 flex flex-col gap-2 items-center justify-center flex-wrap bg-blue-200 p-4 border-x-4 border-blue-800 rounded shadow"
+        className="min-h-[150px] my-4 flex flex-col gap-3 items-center justify-center flex-wrap
+                   bg-gradient-to-r from-blue-100 via-blue-200 to-blue-100
+                   p-5 border-l-4 border-r-4 border-blue-600 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
       >
-        <p className="w-full flex items-center md:justify-center">
-          <FaCalendarAlt className="inline-block mr-2" />
+        <p className="w-full flex items-center md:justify-center text-gray-800 font-medium">
+          <FaCalendarAlt className="inline-block mr-2 text-blue-700" />
           Date:
-          <span className="ml-auto md:mx-2 p-2 bg-orange-600 rounded text-white">
+          <span className="ml-auto md:mx-2 px-3 py-1 bg-blue-500 rounded text-white font-semibold">
             {moment(log.createdAt).format("DD-MM-YYYY")}
           </span>
         </p>
 
-        <p className="w-full flex items-center md:justify-center">
-          <FaMoneyBillWave className="inline-block mr-2" />
+        <p className="w-full flex items-center md:justify-center text-gray-800 font-medium">
+          <FaMoneyBillWave className="inline-block mr-2 text-green-700" />
           Amount:
-          <span className="ml-auto md:mx-2 p-2 text-white bg-green-500 rounded">
-            {new Intl.NumberFormat("ar-EG", {
-              style: "currency",
-              currency: "EGP",
-            }).format(log.withdrawed_amount)}
+          <span className="ml-auto md:mx-2 px-3 py-1 bg-green-500 rounded text-white font-semibold">
+            {new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(log.withdrawed_amount)}
           </span>
         </p>
       </li>
     );
   };
 
-  //In case Of No Withdraw Logs
   if (!withdrawLogs || withdrawLogs.length === 0)
     return (
-      <div className="max-w-2xl w-full mx-auto my-4 flex flex-col gap-4 items-center justify-center flex-wrap  bg-pink-100 p-4 border-2 border-pink-800 rounded shadow">
-        <FaInfoCircle className="text-yellow-500" size={60} />
-        <p className="text-gray-800 text-base font-semibold">
+      <div className="max-w-3xl w-full mx-auto my-6 flex flex-col gap-4 items-center justify-center
+                      bg-pink-100 p-6 border-2 border-pink-600 rounded-xl shadow-md">
+        <FaInfoCircle className="text-pink-500" size={60} />
+        <p className="text-gray-800 text-lg font-semibold text-center">
           There are no Withdraw Logs yet!
         </p>
       </div>
     );
 
   return (
-    <div className="max-w-5xl w-full self-start">
-      <h3 className="flex justify-center items-center text-2xl text-center font-bold px-2 py-4 mb-10 bg-blue-200 border-b-4 border-blue-800 rounded shadow ">
-        <FcBullish className="mr-1" size={50} />
+    <div className="w-full max-w-6xl mx-auto px-4 py-6">
+      <h3 className="flex justify-center items-center text-2xl font-bold text-gray-800 px-4 py-5 mb-8
+                     bg-gradient-to-r from-blue-300 via-blue-400 to-blue-300
+                     border-b-4 border-blue-700 rounded-xl shadow-md">
+        <FcBullish className="mr-3" size={45} />
         Withdraw Logs
       </h3>
 

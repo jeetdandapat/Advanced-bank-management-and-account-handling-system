@@ -9,60 +9,54 @@ const motivationItems = [
     icon: OnlineIcon,
     title: "Online Banking",
     subtitle:
-      "Our modern web and mobile applications allow you to keep track of your finances wherever you are in the world.",
+      "Access your finances from anywhere in the world with modern web and mobile applications.",
   },
   {
     icon: BudgetingIcon,
     title: "Simple Budgeting",
     subtitle:
-      "See exactly where your money goes each month. Receive notifications when you're close to hitting your limits.",
+      "Track your spending easily and get notifications to stay within your budget limits.",
   },
   {
     icon: OnboardingIcon,
     title: "Fast Onboarding",
     subtitle:
-      "We don't do branches. Open your account in minutes online and start taking control of your finances right away.",
+      "Open your account in minutes online and start taking control of your finances instantly.",
   },
   {
     icon: ApiIcon,
     title: "Open API",
     subtitle:
-      "Manage your savings, investments, pension, and much more from one account. Tracking your money has never been easier.",
+      "Integrate your savings, investments, and pension in one place. Manage everything effortlessly.",
   },
 ];
 
 export default function Motivation() {
   return (
-    <section id="About" className="py-20 md:py-40 bg-[#0f172a]">
-      <div className="max-w-[1800px] w-full mx-auto flex flex-col justify-center items-center gap-10 px-4 sm:px-10 md:px-12  text-center lg:text-left">
-        <div className="grid lg:grid-cols-2 mb-12 lg:mb-16">
-          <div className="col-span-1">
-            <h2 className="text-3xl font-bold !font-sans lg:text-4xl text-teal-600 pb-5  mb-5">
-              {" "}
-              Discover the Top Reasons to Bank with{" "}
-              <span className="font-extrabold text-orange-500">
-                E-Bank
-              </span>{" "}
-            </h2>
-            <p className="text-white !font-sans font-light  text-lg leading-5">
-              We leverage Open Banking to turn your bank account into your
-              financial hub. Control your finances like never before.
-            </p>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 gap-9 lg:gap-6 lg:grid-cols-4">
-          {motivationItems.map((item) => (
-            <div key={item.title} className="justify-center">
-              <div className="flex justify-center lg:justify-start">
-                <item.icon />
-              </div>
+    <section
+      id="About"
+      className="py-24 md:py-36 bg-[#0f172a]" // यहाँ पूरा section का background color वही रखा गया
+    >
+      <div className="max-w-[1800px] mx-auto px-4 sm:px-10 md:px-12 text-center lg:text-left">
+        <h2 className="text-4xl md:text-5xl font-extrabold text-teal-400 mb-6">
+          Discover the Top Reasons to Bank with{" "}
+          <span className="text-yellow-400">My Bank</span>
+        </h2>
+        <p className="text-blue-100 text-lg md:text-xl mb-12 max-w-3xl mx-auto lg:mx-0">
+          Experience modern banking with powerful tools, seamless integration, and premium service at your fingertips.
+        </p>
 
-              <h3 className="text-lg font-semibold text-teal-600 py-4 lg:pt-9 lg:pb-6 lg:text-xl lg:font-bold">
-                {item.title}
-              </h3>
-              <p className="text-white !font-sans text-sm font-light lg:text-base leading-5">
-                {item.subtitle}
-              </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-16">
+          {motivationItems.map((item, idx) => (
+            <div
+              key={idx}
+              className="flex flex-col items-center text-center lg:text-left bg-white/5 backdrop-blur-md rounded-3xl p-8 hover:bg-white/10 transition-all duration-500 shadow-lg hover:shadow-2xl"
+            >
+              <div className="flex justify-center items-center w-20 h-20 mb-6 rounded-full bg-gradient-to-r from-teal-500 to-cyan-400 group-hover:from-yellow-400 group-hover:to-orange-500 transition-all duration-500 shadow-md">
+                <item.icon className="w-12 h-12 text-white object-contain" />
+              </div>
+              <h3 className="text-xl md:text-2xl font-bold text-teal-300 mb-3">{item.title}</h3>
+              <p className="text-blue-100 text-sm md:text-base leading-relaxed">{item.subtitle}</p>
             </div>
           ))}
         </div>

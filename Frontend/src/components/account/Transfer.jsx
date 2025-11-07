@@ -12,16 +12,9 @@ import MessagesContainer from "../shared/MessagesContainer";
 import { UseResetStatus } from "../../hooks/UseResetStatus";
 
 export const Transfer = () => {
-  //state for withdraw balance
   const [balanceTransfered, setBalanceTransfered] = useState(50);
-
-  //state for user password
   const [password, setPassword] = useState("");
-
-  //state for Receiving account id
   const [receivingId, setReceivingId] = useState("");
-
-  //state for alert messages
   const [msg, setMsg] = useState("");
 
   const { account, isError, isSuccess, isLoading, message } = useSelector(
@@ -30,13 +23,22 @@ export const Transfer = () => {
   const { user } = useSelector((state) => state.userAuth);
 
   const dispatch = useDispatch();
-
-  //get account id
   const accountId = useLocation()?.pathname?.split("/").at(-1);
+
+  useEffect(() => {
+    if (isError) setMsg(message);
+    if (isSuccess) {
+      setMsg(
+        `You Have Transfered ${new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+        }).format(balanceTransfered)} To Account ID:- [${receivingId}] Successfully!`
+      );
+    }
+  }, [isError, isSuccess, message, balanceTransfered, receivingId]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    //set msg to none first
     setMsg("");
 
     const transferData = {
@@ -50,106 +52,98 @@ export const Transfer = () => {
     dispatch(transfer(transferData));
   };
 
-  useEffect(() => {
-    if (isError) {
-      setMsg(message);
-    }
-
-    if (isSuccess) {
-      setMsg(
-        `You Have Transfered ${new Intl.NumberFormat("ar-EG", {
-          style: "currency",
-          currency: "EGP",
-        }).format(
-          balanceTransfered
-        )} To Account ID:- [${receivingId}] Successfully!`
-      );
-    }
-  }, [isError, isSuccess, message, account, msg]);
-
-  UseResetStatus(() => {
-    return () => {
-      dispatch(resetAccountStatus());
-    };
-  });
+  UseResetStatus(() => () => dispatch(resetAccountStatus()));
 
   return (
-    <div className="max-w-5xl w-full self-start">
-      <h3 className="flex justify-center items-center text-2xl text-center font-bold px-2 py-4 mb-10 bg-blue-200 border-b-4 border-blue-800 rounded shadow ">
-        <FcPaid className="mr-1" size={50} />
-        Transfer Money
-      </h3>
-      <form onSubmit={handleSubmit}>
-        <div className="flex justify-center items-center font-semibold flex-wrap gap-4 mb-5 p-2">
-          <label
-            className="basis-full sm:basis-[50%] text-md  my-2 sm:my-0  p-2 border-r-4 rounded shadow bg-blue-200 border-blue-800"
-            htmlFor="balanceTransfered"
-          >
-            Transfer Amount
-          </label>
+    <div className="w-full min-h-screen bg-gray-100 flex justify-center items-start py-6">
+      <div className="w-full max-w-6xl px-6 py-6
+                      bg-white rounded-xl shadow-md
+                      border-t-4 border-b-4 border-blue-500
+                      hover:shadow-xl transition-all duration-300">
 
-          <input
-            className="basis-full  sm:basis-1/3  px-3 py-1.5 text-base font-normal text-gray-700 bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out  focus:text-gray-700 focus:bg-white focus:border-blue-800 focus:outline-none"
-            type="number"
-            name="balanceTransfered"
-            id="balanceTransfered"
-            value={balanceTransfered}
-            onChange={(e) => setBalanceTransfered(e.target.value)}
-            min="50"
-            required
-          />
+        {/* Header */}
+        <h3 className="flex justify-center items-center text-2xl font-bold text-gray-800 p-4 
+                       bg-gradient-to-r from-blue-200 to-blue-300 rounded-xl shadow-md w-full mb-6">
+          <FcPaid className="mr-3 text-blue-700" size={28} />
+          Transfer Money
+        </h3>
 
-          <label
-            className="basis-full sm:basis-[50%] text-md  my-2 sm:my-0  p-2 border-r-4 rounded shadow bg-blue-200 border-blue-800"
-            htmlFor="recipientId"
-          >
-            Recipient Account ID
-          </label>
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-          <input
-            className="basis-full  sm:basis-1/3  px-3 py-1.5 text-base font-normal text-gray-700 bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out  focus:text-gray-700 focus:bg-white focus:border-blue-800 focus:outline-none"
-            type="text"
-            name="recipientId"
-            id="recipientId"
-            value={receivingId}
-            onChange={(e) => setReceivingId(e.target.value)}
-            required
-          />
+          {/* Transfer Amount */}
+          <div className="flex flex-col gap-2 p-4
+                          rounded-xl shadow-md hover:shadow-lg transition-all duration-200
+                          bg-blue-50 border-l-4 border-r-4 border-blue-500 transform hover:scale-105">
+            <label className="text-gray-700 font-semibold text-left w-full" htmlFor="balanceTransfered">
+              Transfer Amount
+            </label>
+            <input
+              type="number"
+              name="balanceTransfered"
+              id="balanceTransfered"
+              value={balanceTransfered}
+              onChange={(e) => setBalanceTransfered(e.target.value)}
+              min="50"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              required
+            />
+          </div>
 
-          <label
-            className="basis-full sm:basis-[50%] text-md  my-2 sm:my-0  p-2 border-r-4 rounded shadow bg-blue-200 border-blue-800"
-            htmlFor="password"
-          >
-            Type your Password
-          </label>
+          {/* Recipient Account ID */}
+          <div className="flex flex-col gap-2 p-4
+                          rounded-xl shadow-md hover:shadow-lg transition-all duration-200
+                          bg-blue-50 border-l-4 border-r-4 border-blue-500 transform hover:scale-105">
+            <label className="text-gray-700 font-semibold text-left w-full" htmlFor="recipientId">
+              Recipient Account ID
+            </label>
+            <input
+              type="text"
+              name="recipientId"
+              id="recipientId"
+              value={receivingId}
+              onChange={(e) => setReceivingId(e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              required
+            />
+          </div>
 
-          <input
-            className="basis-full  sm:basis-1/3  px-3 py-1.5 text-base font-normal text-gray-700 bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out  focus:text-gray-700 focus:bg-white focus:border-blue-800 focus:outline-none"
-            type="password"
-            name="password"
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
+          {/* Password */}
+          <div className="flex flex-col gap-2 p-4
+                          rounded-xl shadow-md hover:shadow-lg transition-all duration-200
+                          bg-blue-50 border-l-4 border-r-4 border-blue-500 transform hover:scale-105">
+            <label className="text-gray-700 font-semibold text-left w-full" htmlFor="password">
+              Type your Password
+            </label>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              required
+            />
+          </div>
 
-        {/*Request Status and Errors*/}
-        {(isError || isSuccess) && (
-          <MessagesContainer
-            msg={msg}
-            isSuccess={isSuccess}
-            isError={isError}
-          />
-        )}
+          {/* Messages */}
+          {(isError || isSuccess) && (
+            <div className="sm:col-span-2 p-4 rounded-xl shadow-md hover:shadow-lg
+                            bg-blue-50 border-l-4 border-r-4 border-blue-500 transform hover:scale-105 transition-all duration-200">
+              <MessagesContainer msg={msg} isSuccess={isSuccess} isError={isError} />
+            </div>
+          )}
 
-        {/*form button */}
-        <FormButton
-          text={{ default: "Transfer", loading: "Processing" }}
-          isLoading={isLoading}
-          icon={<RiFileTransferFill className="ml-1" size={25} />}
-        />
-      </form>
+          {/* Submit Button */}
+          <div className="sm:col-span-2 flex justify-end mt-2">
+            <FormButton
+              text={{ default: "Transfer", loading: "Processing" }}
+              isLoading={isLoading}
+              icon={<RiFileTransferFill className="ml-2" size={25} />}
+            />
+          </div>
+
+        </form>
+      </div>
     </div>
   );
 };

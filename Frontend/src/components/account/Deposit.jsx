@@ -3,23 +3,15 @@ import { FcDonate } from "react-icons/fc";
 import { HiReceiptRefund } from "react-icons/hi";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
-import {
-  deposit,
-  resetAccountStatus,
-} from "../../state/features/Account/accountSlice";
+import { deposit, resetAccountStatus } from "../../state/features/Account/accountSlice";
 import { PaymentMethods } from "../payment/PaymentMethods";
 import FormButton from "../shared/FormButton";
 import MessagesContainer from "../shared/MessagesContainer";
 import { UseResetStatus } from "../../hooks/UseResetStatus";
 
 export const Deposit = () => {
-  //state for withdraw balance
   const [depositAmount, setDepositAmount] = useState(100);
-
-  //state for user password
   const [password, setPassword] = useState("");
-
-  //state for alert messages
   const [msg, setMsg] = useState("");
 
   const { account, isError, isSuccess, isLoading, message } = useSelector(
@@ -28,108 +20,114 @@ export const Deposit = () => {
   const { user } = useSelector((state) => state.userAuth);
 
   const dispatch = useDispatch();
-
-  useEffect(() => {
-    if (isError) {
-      setMsg(message);
-    }
-
-    if (isSuccess) {
-      setMsg(
-        `You Have Deposited ${new Intl.NumberFormat("ar-EG", {
-          style: "currency",
-          currency: "EGP",
-        }).format(depositAmount)} into your Account Successfully!`
-      );
-    }
-  }, [isError, isSuccess, message, account, msg]);
-
-  //get account id
   const accountId = useLocation().pathname.split("/").at(-1);
 
-  const handleSubmit = async (e) => {
+  useEffect(() => {
+    if (isError) setMsg(message);
+    if (isSuccess) {
+      setMsg(
+        `You Have Deposited ${new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+        }).format(depositAmount)} Successfully!`
+      );
+    }
+  }, [isError, isSuccess, message, depositAmount]);
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    //set msg to none first
     setMsg("");
 
-    const withdrawData = {
+    const depositData = {
       accountId,
       depositAmount,
       token: user.token,
       oldPassword: password,
       id: user.id,
     };
-    dispatch(deposit(withdrawData));
+    dispatch(deposit(depositData));
   };
 
-  UseResetStatus(() => {
-    return () => {
-      dispatch(resetAccountStatus());
-    };
-  });
+  UseResetStatus(() => () => dispatch(resetAccountStatus()));
 
   return (
-    <div className="max-w-5xl w-full">
-      <h3 className="flex justify-center items-center text-2xl text-center font-bold px-2 py-4 mb-10 bg-blue-200 border-b-4 border-blue-800 rounded shadow ">
-        <FcDonate className="mr-1" size={50} />
-        Deposit Money
-      </h3>
-      <form onSubmit={handleSubmit}>
-        <div className="flex justify-center items-center font-semibold flex-wrap gap-4 mb-2 p-2">
-          <label
-            className="basis-full sm:basis-[50%] text-md  my-2 sm:my-0  p-2 border-r-4 rounded shadow bg-blue-200 border-blue-800"
-            htmlFor="depositAmount"
-          >
-            Enter Deposit Amount
-          </label>
+    <div className="w-full min-h-screen bg-gray-100 flex justify-center items-start py-6">
+      <div className="w-full max-w-6xl px-6 py-6
+                      bg-white rounded-xl shadow-md
+                      border-t-4 border-b-4 border-blue-500
+                      hover:shadow-xl transition-all duration-300">
 
-          <input
-            className="basis-full  sm:basis-1/3  px-3 py-1.5 text-base font-normal text-gray-700 bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out  focus:text-gray-700 focus:bg-white focus:border-blue-800 focus:outline-none"
-            type="number"
-            name="depositAmount"
-            id="depositAmount"
-            value={depositAmount}
-            onChange={(e) => setDepositAmount(e.target.value)}
-            min="100"
-            required
-          />
+        {/* Header */}
+        <h3 className="flex justify-center items-center text-2xl font-bold text-gray-800 p-4 
+                       bg-gradient-to-r from-blue-200 to-blue-300 rounded-xl shadow-md w-full mb-6">
+          <FcDonate className="mr-3 text-blue-700" size={28} />
+          Deposit Money
+        </h3>
 
-          <label
-            className="basis-full sm:basis-[50%] text-md  my-2 sm:my-0  p-2 border-r-4 rounded shadow bg-blue-200 border-blue-800"
-            htmlFor="password"
-          >
-            Type your Password
-          </label>
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
-          <input
-            className="basis-full  sm:basis-1/3  px-3 py-1.5 text-base font-normal text-gray-700 bg-clip-padding border border-solid border-gray-300 rounded transition ease-in-out  focus:text-gray-700 focus:bg-white focus:border-blue-800 focus:outline-none"
-            type="password"
-            name="password"
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
+          {/* Deposit Amount */}
+          <div className="flex flex-col justify-between gap-2 p-4
+                          rounded-xl shadow-md hover:shadow-lg transition-all duration-200
+                          bg-blue-50 border-l-4 border-r-4 border-blue-500 transform hover:scale-105">
+            <label className="text-gray-700 font-semibold text-left w-full" htmlFor="depositAmount">
+              Deposit Amount
+            </label>
+            <input
+              type="number"
+              name="depositAmount"
+              id="depositAmount"
+              value={depositAmount}
+              onChange={(e) => setDepositAmount(e.target.value)}
+              min="100"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              required
+            />
+          </div>
 
-        <PaymentMethods title="Deposit Methods" />
+          {/* Password */}
+          <div className="flex flex-col justify-between gap-2 p-4
+                          rounded-xl shadow-md hover:shadow-lg transition-all duration-200
+                          bg-blue-50 border-l-4 border-r-4 border-blue-500 transform hover:scale-105">
+            <label className="text-gray-700 font-semibold text-left w-full" htmlFor="password">
+              Password
+            </label>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              required
+            />
+          </div>
 
-        {/*Request Status and Errors*/}
-        {(isError || isSuccess) && (
-          <MessagesContainer
-            msg={msg}
-            isSuccess={isSuccess}
-            isError={isError}
-          />
-        )}
+          {/* Payment Methods */}
+          <div className="sm:col-span-2 p-4 rounded-xl shadow-md hover:shadow-lg
+                          bg-blue-50 border-l-4 border-r-4 border-blue-500 transform hover:scale-105 transition-all duration-200">
+            <PaymentMethods title="Deposit Methods" />
+          </div>
 
-        {/*form button */}
-        <FormButton
-          text={{ default: "Deposit", loading: "Processing" }}
-          isLoading={isLoading}
-          icon={<HiReceiptRefund className="ml-1" size={25} />}
-        />
-      </form>
+          {/* Messages */}
+          {(isError || isSuccess) && (
+            <div className="sm:col-span-2 p-4 rounded-xl shadow-md hover:shadow-lg
+                            bg-blue-50 border-l-4 border-r-4 border-blue-500 transform hover:scale-105 transition-all duration-200">
+              <MessagesContainer msg={msg} isSuccess={isSuccess} isError={isError} />
+            </div>
+          )}
+
+          {/* Submit Button */}
+          <div className="sm:col-span-2 flex justify-end mt-2">
+            <FormButton
+              text={{ default: "Deposit", loading: "Processing" }}
+              isLoading={isLoading}
+              icon={<HiReceiptRefund className="ml-2" size={25} />}
+            />
+          </div>
+
+        </form>
+      </div>
     </div>
   );
 };

@@ -12,23 +12,10 @@ import { adminsLogout } from "../../state/features/Admin/UsersActions/usersSlice
 export const AdminNavLinks = ({ admin }) => {
   const dispatch = useDispatch();
 
-  //admin navbar Data
   const adminNavData = [
-    {
-      title: "Dashboard",
-      icon: BsGridFill,
-      to: "/",
-    },
-    {
-      title: "Profile",
-      icon: BsFilePersonFill,
-      to: `/admins/profile/${admin.id}`,
-    },
-    {
-      title: "Setting",
-      icon: AiFillSetting,
-      to: `/admins/profile/${admin.id}/update`,
-    },
+    { title: "Dashboard", icon: BsGridFill, to: "/" },
+    { title: "Profile", icon: BsFilePersonFill, to: `/admins/profile/${admin.id}` },
+    { title: "Setting", icon: AiFillSetting, to: `/admins/profile/${admin.id}/update` },
     {
       title: "Logout",
       icon: RiLogoutBoxRFill,
@@ -43,32 +30,32 @@ export const AdminNavLinks = ({ admin }) => {
 
   return (
     <>
-      {/* //Admin navbar links creation */}
-
       {adminNavData.map((link) => (
         <li
           key={link.title}
-          className="flex w-full justify-between items-center mb-6 select-none"
+          className="flex w-full justify-between items-center mb-4 select-none"
         >
           {link.title === "Logout" ? (
             <button
               onClick={link.handleLogout}
-              className="w-full flex items-center p-2 border-r-4 border-red-600 rounded shadow bg-red-200"
+              className="w-full flex items-center p-3 border-l-4 border-red-600 rounded-xl shadow-md bg-red-100 hover:bg-red-200 transition-all duration-200"
             >
-              <link.icon className="text-red-800" size={23} />
-              <span className="text-sm  ml-2 font-semibold text-red-800 hover:text-red-700 hover:underline">
+              <link.icon className="text-red-700" size={24} />
+              <span className="ml-3 text-sm font-semibold text-red-700 hover:text-red-600 hover:underline">
                 {link.title}
               </span>
             </button>
           ) : (
             <Link
               to={link.to}
-              className="w-full flex items-center p-2 border-r-4 border-blue-800 rounded shadow bg-blue-200"
+              className={`w-full flex items-center p-3 border-l-4 rounded-xl shadow-md bg-blue-100 hover:bg-blue-200 transition-all duration-200`}
             >
-              <link.icon className="text-blue-800" size={22} />
+              <link.icon className="text-blue-700" size={24} />
               <span
-                className={`text-sm ml-2 text-blue-800 hover:text-blue-700 hover:underline ${
-                  useMatch(link.to) ? "underline font-bold" : "font-semibold"
+                className={`ml-3 text-sm ${
+                  useMatch(link.to)
+                    ? "underline font-bold text-blue-900"
+                    : "font-semibold text-blue-800 hover:text-blue-700"
                 }`}
               >
                 {link.title}

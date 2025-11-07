@@ -3,129 +3,75 @@ import React from "react";
 import { FcRating } from "react-icons/fc";
 
 export const AccountDetails = ({ account }) => {
+  const formatCurrency = (amount) =>
+    new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(amount);
+
+  const accountItems = [
+    { label: "Account ID", value: account._id },
+    { label: "Created At", value: moment(account.createdAt).format("DD MMM YYYY") },
+    { label: "Balance", value: formatCurrency(account.balance) },
+    {
+      label: "OutGoing Transactions",
+      value:
+        account.out.length > 0
+          ? formatCurrency(account.out.reduce((total, log) => total + log.balance_transfered, 0))
+          : formatCurrency(0),
+    },
+    {
+      label: "Incoming Transactions",
+      value:
+        account.in.length > 0
+          ? formatCurrency(account.in.reduce((total, log) => total + log.balance_transfered, 0))
+          : formatCurrency(0),
+    },
+    {
+      label: "Deposit Amount",
+      value:
+        account.deposit_logs.length > 0
+          ? formatCurrency(account.deposit_logs.reduce((total, log) => total + log.depositted_amount, 0))
+          : formatCurrency(0),
+    },
+    {
+      label: "Withdrawal Amount",
+      value:
+        account.withdraw_logs.length > 0
+          ? formatCurrency(account.withdraw_logs.reduce((total, log) => total + log.withdrawed_amount, 0))
+          : formatCurrency(0),
+    },
+  ];
+
   return (
-    <div className="flex items-center justify-center flex-col gap-4 px-6 py-8 my-10 bg-blue-200 border-y-4 border-blue-800 rounded shadow">
-      <h3 className="w-full flex items-center text-xl my-5 p-3 text-left font-bold   text-blue-900 bg-slate-50 rounded shadow-md">
-        <FcRating className="mr-1" size={35} />
-        Account Details:-
+  <div className="max-w-6xl mx-auto flex flex-col gap-6 px-6 py-6 my-6
+                bg-white rounded-xl shadow-md
+                border-t-4 border-b-4 border-blue-500
+                hover:shadow-xl transition-all duration-300">
+
+
+
+      {/* Header */}
+      <h3 className="flex items-center text-2xl font-bold text-gray-800 p-4 
+                     bg-gradient-to-r from-blue-200 to-blue-300 rounded-xl shadow-md w-full">
+        <FcRating className="mr-3 text-blue-700" size={28} />
+        Account Details
       </h3>
 
-      <div className="w-full flex justify-between items-center flex-col  lg:flex-row gap-2 lg:gap-0 p-3  text-white text-center font-semibold bg-blue-500 border-r-4 border-blue-800 rounded shadow">
-        <p className="w-full lg:w-auto bg-slate-900  px-4 py-2 rounded-md">
-          Account ID
-        </p>
-        <span className="w-full lg:w-auto text-slate-900 bg-white  px-4 py-2 rounded-md">
-          {account._id}
-        </span>
-      </div>
-
-      <div className="w-full flex justify-between items-center flex-col  lg:flex-row gap-2 lg:gap-0 p-3  text-white text-center font-semibold bg-blue-500 border-r-4 border-blue-800 rounded shadow">
-        <p className="w-full lg:w-auto bg-slate-900  px-4 py-2 rounded-md">
-          Created At
-        </p>
-        <span className="w-full lg:w-auto text-slate-900 bg-white px-4 py-2 rounded-md">
-          {moment(account.createdAt).format("DD MMMM YYYY")}
-        </span>
-      </div>
-
-      <div className=" w-full flex justify-between items-center flex-col  lg:flex-row gap-2 lg:gap-0 p-3  text-white text-center font-semibold bg-blue-500 border-r-4 border-blue-800 rounded shadow">
-        <p className=" w-full lg:w-auto bg-slate-900  px-4 py-2 rounded-md">
-          Balance
-        </p>
-        <span className="w-full lg:w-auto text-slate-900 bg-white px-4 py-2 rounded-md">
-          {new Intl.NumberFormat("ar-EG", {
-            style: "currency",
-            currency: "EGP",
-          }).format(account.balance)}
-        </span>
-      </div>
-
-      <div className="w-full flex justify-between items-center flex-col  lg:flex-row gap-2 lg:gap-0 p-3  text-white text-center font-semibold bg-blue-500 border-r-4 border-blue-800 rounded shadow">
-        <p className="w-full lg:w-auto bg-slate-900  px-4 py-2 rounded-md">
-          OutGoing Transcations
-        </p>
-        <span className="w-full lg:w-auto text-slate-900 bg-white  px-4 py-2 rounded-md">
-          {account.out.length > 0
-            ? new Intl.NumberFormat("ar-EG", {
-                style: "currency",
-                currency: "EGP",
-              }).format(
-                account.out.reduce(
-                  (totalAmount, log) => (totalAmount += log.balance_transfered),
-                  0
-                )
-              )
-            : new Intl.NumberFormat("ar-EG", {
-                style: "currency",
-                currency: "EGP",
-              }).format(0)}
-        </span>
-      </div>
-
-      <div className="w-full flex justify-between items-center flex-col  lg:flex-row gap-2 lg:gap-0 p-3  text-white text-center font-semibold bg-blue-500 border-r-4 border-blue-800 rounded shadow">
-        <p className="w-full lg:w-auto bg-slate-900  px-4 py-2 rounded-md">
-          Incoming Transcations
-        </p>
-        <span className="w-full lg:w-auto text-slate-900 bg-white  px-4 py-2 rounded-md">
-          {account.in.length > 0
-            ? new Intl.NumberFormat("ar-EG", {
-                style: "currency",
-                currency: "EGP",
-              }).format(
-                account.in.reduce(
-                  (totalAmount, log) => (totalAmount += log.balance_transfered),
-                  0
-                )
-              )
-            : new Intl.NumberFormat("ar-EG", {
-                style: "currency",
-                currency: "EGP",
-              }).format(0)}
-        </span>
-      </div>
-
-      <div className="w-full flex justify-between items-center flex-col  lg:flex-row gap-2 lg:gap-0 p-3  text-white text-center font-semibold bg-blue-500 border-r-4 border-blue-800 rounded shadow">
-        <p className="w-full lg:w-auto bg-slate-900  px-4 py-2 rounded-md">
-          Deposit Amount
-        </p>
-        <span className="w-full lg:w-auto text-slate-900 bg-white  px-4 py-2 rounded-md">
-          {account.deposit_logs.length > 0
-            ? new Intl.NumberFormat("ar-EG", {
-                style: "currency",
-                currency: "EGP",
-              }).format(
-                account.deposit_logs.reduce(
-                  (totalAmount, log) => (totalAmount += log.depositted_amount),
-                  0
-                )
-              )
-            : new Intl.NumberFormat("ar-EG", {
-                style: "currency",
-                currency: "EGP",
-              }).format(0)}
-        </span>
-      </div>
-
-      <div className="w-full flex justify-between items-center flex-col  lg:flex-row gap-2 lg:gap-0 p-3  text-white text-center font-semibold bg-blue-500 border-r-4 border-blue-800 rounded shadow">
-        <p className="w-full lg:w-auto bg-slate-900  px-4 py-2 rounded-md">
-          Withdrawal Amount
-        </p>
-        <span className="w-full lg:w-auto text-slate-900 bg-white  px-4 py-2 rounded-md">
-          {account.withdraw_logs.length > 0
-            ? new Intl.NumberFormat("ar-EG", {
-                style: "currency",
-                currency: "EGP",
-              }).format(
-                account.withdraw_logs.reduce(
-                  (totalAmount, log) => (totalAmount += log.withdrawed_amount),
-                  0
-                )
-              )
-            : new Intl.NumberFormat("ar-EG", {
-                style: "currency",
-                currency: "EGP",
-              }).format(0)}
-        </span>
+      {/* Account Info Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+        {accountItems.map((item, idx) => (
+          <div
+            key={idx}
+            className="flex flex-col justify-between items-center gap-2 p-4 
+                       rounded-xl shadow-md hover:shadow-lg transition-all duration-200 w-full
+                       bg-blue-50 border-l-4 border-r-4 border-blue-500 transform hover:scale-105"
+          >
+            <p className="text-gray-700 font-semibold text-left text-sm w-full">
+              {item.label}
+            </p>
+            <span className="text-gray-900 font-medium text-sm text-center w-full">
+              {item.value}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   );

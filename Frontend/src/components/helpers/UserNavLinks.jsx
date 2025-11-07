@@ -123,64 +123,63 @@ export const UserNavLinks = ({ user }) => {
     },
   ];
 
-  //user navbar links creation
-  const navbarLinks = userNavData.map((link) => (
-    <li
-      key={link.title}
-      className={`${
-        user.accountsCount === 0 &&
-        ![
-          "Profile",
-          "Setting",
-          "Notifications",
-          "Request Account",
-          "Home",
-          "Logout",
-        ].includes(link.title) &&
-        "hidden"
-      } flex w-full justify-between items-center mb-6 select-none`}
-    >
-      {link.title === "Logout" ? (
-        <button
-          onClick={link.handleLogout}
-          className="w-full flex items-center p-2 border-r-4 border-red-600 rounded shadow bg-red-200"
+ const navbarLinks = userNavData.map((link) => (
+  <li
+    key={link.title}
+    className={`${
+      user.accountsCount === 0 &&
+      ![
+        "Profile",
+        "Setting",
+        "Notifications",
+        "Request Account",
+        "Home",
+        "Logout",
+      ].includes(link.title) &&
+      "hidden"
+    } flex w-full justify-between items-center mb-4 select-none`}
+  >
+    {link.title === "Logout" ? (
+      <button
+        onClick={link.handleLogout}
+        className="w-full flex items-center p-3 border-l-4 border-red-600 rounded-xl shadow-md bg-red-100 hover:bg-red-200 transition-all duration-200"
+      >
+        <link.icon className="text-red-700" size={24} />
+        <span className="ml-3 text-sm font-semibold text-red-700 hover:text-red-600 hover:underline">
+          {link.title}
+        </span>
+      </button>
+    ) : (
+      <Link
+        to={link.to}
+        className={`w-full flex items-center p-3 border-l-4 rounded-xl shadow-md bg-blue-100 hover:bg-blue-200 transition-all duration-200`}
+        onClick={navbarLinksClickHandler}
+      >
+        <link.icon className="text-blue-700" size={24} />
+        <span
+          className={`ml-3 text-sm ${
+            useMatch(link.to)
+              ? "underline font-bold text-blue-900"
+              : "font-semibold text-blue-800 hover:text-blue-700"
+          }`}
         >
-          <link.icon className="text-red-800" size={23} />
-          <span className="text-sm  ml-2 font-semibold text-red-800 hover:text-red-700 hover:underline">
-            {link.title}
-          </span>
-        </button>
-      ) : (
-        <Link
-          to={link.to}
-          className="w-full flex items-center p-2 border-r-4 border-blue-800 rounded shadow bg-blue-200"
-          onClick={navbarLinksClickHandler}
-        >
-          <link.icon className="text-blue-800" size={22} />
-          <span
-            className={`text-sm ml-2 text-blue-800 hover:text-blue-700 hover:underline ${
-              useMatch(link.to) ? "underline font-bold" : "font-semibold"
-            }`}
-          >
-            {link.title}
-          </span>
-          {link.title === "Notifications" &&
-            user.notifications.filter((notification) => !notification.isSeen)
-              .length > 0 && (
-              <span className="w-2 h-2 p-3 ml-auto  flex items-center justify-center bg-red-500 text-white font-bold text-xs rounded-full shadow">
-                {user.notifications.filter(
-                  (notification) => !notification.isSeen
-                ).length > 9
-                  ? "+9"
-                  : user.notifications.filter(
-                      (notification) => !notification.isSeen
-                    ).length}
-              </span>
-            )}
-        </Link>
-      )}
-    </li>
-  ));
+          {link.title}
+        </span>
+
+        {/* Notification Badge */}
+        {link.title === "Notifications" &&
+          user.notifications.filter((n) => !n.isSeen).length > 0 && (
+            <span className="ml-auto min-w-[20px] h-6 flex items-center justify-center bg-red-500 text-white font-bold text-xs rounded-full shadow">
+              {user.notifications.filter((n) => !n.isSeen).length > 9
+                ? "+9"
+                : user.notifications.filter((n) => !n.isSeen).length}
+            </span>
+          )}
+      </Link>
+    )}
+  </li>
+));
+
 
   if ((!account || !info) && (isUserAccountLoading || isUserDataLoading))
     return <UserNavbarSkeleton />;

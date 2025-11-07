@@ -89,11 +89,15 @@ export const Account = () => {
 
   if (account && !isUserAccountLoading && !isUserDataLoading)
     return (
-      <div className="max-w-5xl w-full">
-        <h3 className="flex justify-center items-center text-3xl my-5 px-6 py-3 text-center font-bold bg-blue-200 text-blue-900 border-x-4 border-blue-800 rounded shadow">
-          <FcHome className="mr-1" size={45} />
-          <span>Home</span>
-        </h3>
+  <div className="max-w-5xl w-full mx-auto">
+  <h3 className="flex justify-center items-center text-3xl md:text-4xl my-5 px-6 py-4 font-bold text-white bg-gradient-to-r from-blue-500 to-blue-700 border-4 border-blue-800 rounded-3xl shadow-xl transform hover:scale-105 transition-all duration-300">
+    <FcHome className="mr-4 bg-white rounded-full p-1 shadow-md text-blue-700" size={50} />
+    <span className="tracking-wide">Home</span>
+  </h3>
+
+
+
+
 
         {/* Choose Account */}
         <ChooseAccount

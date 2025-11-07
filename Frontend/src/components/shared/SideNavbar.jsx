@@ -70,14 +70,13 @@ export const SideNavbar = ({ admin = null, user = null }) => {
           <Logo />
 
           {/* Welcome Message */}
-          <div className="flex items-center p-2 my-4 bg-blue-200 text-sm font-bold text-blue-800 border-r-4 border-blue-800 rounded shadow">
-            <AiFillHeart className="mr-1" size={22} />
-            <span className="w-full">
-              {`Welcome, `}
-              {admin && admin.name.split(" ")[0]}
-              {user && user.name.split(" ")[0]}
-            </span>
-          </div>
+   <div className="flex items-center p-4 my-6 bg-gradient-to-r from-green-400 to-blue-500 text-white text-base font-semibold border-l-4 border-white rounded-xl shadow-lg">
+  <AiFillHeart className="mr-2 text-yellow-300" size={24} />
+  <span className="w-full">
+    Welcome, {admin ? admin.name.split(" ")[0] : user && user.name.split(" ")[0]}
+  </span>
+</div>
+
 
           {/* Links */}
           <ul className="mt-12">
